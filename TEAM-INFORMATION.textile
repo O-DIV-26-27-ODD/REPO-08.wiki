@@ -1,0 +1,31 @@
+                                                   TEAM INFORMATION
+
+
+TEAM NUMBER : 08
+PROJECT NAME :Smart adaptive kinetic flower
+
+
+TEAM MEMBERS :
+       NAME        ;**         SRN        ;      PHONE NUMBER    ;     ROLL NUMBER   ;          EMAIL.ID          
+1.Sunidhi.kulkarni :   01fe26bec011     ;        9148146931    ;          1507     ;            01fe26bec011@kletech.ac.in
+2.Sudhanva.Deshpande : 01fe26bec020     ;       6360060114     ;       1516        ;        01fe26bec020@kletech.ac.in
+3.Srujan.kulkarni :    01fe26bec029     ;       9972992119     ;       1523        ;         01fe26bec029@kletech.ac.in
+4.Kruti.Gudi     :     01fe26bec155     ;      8123550796      ;      1549         ;        01fe26bec155@kletech.ac.in
+5.Sudarshni      :     01fe26bec157     ;       6364872137     ;       1550        ;         01fe26bec157@kletech.ac.in
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
