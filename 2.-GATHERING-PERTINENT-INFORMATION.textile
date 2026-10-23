@@ -1,0 +1,230 @@
+## . Pertinent Information
+
+| OBJECTIVE | CONSTRAINTS | FUNCTION |
+|---|---|---|
+| Automatic petal opening | Limited budget | Detect presence |
+| Response when a person comes near | Low-voltage operation (5 to 12 V input) | Drive petal movement |
+| Smooth petal movement | Compact size | Convert motor motion into petal motion |
+| LED indication | Lightweight construction | Indicate status with LEDs |
+| Fog dispensing after the petals are fully open | Available resources and time | Storing unit (water) |
+| Leak-free water storage | Safe operation | Releasing unit (fog) |
+| Stable support for all parts | Easy maintenance | Support the components |
+| Portable low-voltage power | Indoor tabletop use | Supply power |
+
+
+## 2.1 Gathering Pertinent Information
+
+The purpose of gathering pertinent information is to study the available technologies, components, mechanisms, materials, and safety requirements needed to develop the Smart Adaptive Kinetic Flower. This information helps in selecting suitable design solutions that satisfy the project's objectives and constraints. The selected solutions correspond to Concept 2 of the concept design.
+
+### 1. Existing Solutions and Technologies
+
+| Existing Solution | Working Principle | Advantages | Limitations |
+|---|---|---|---|
+| Automatic flower models | Petals move using motors | Simple operation | Limited interaction |
+| Robotic flower mechanisms | Motors and linkages control petals | Coordinated movement | Requires mechanical design |
+| Proximity-based systems | Sensors detect nearby objects | Automatic response | Sensor readings may vary |
+| Kinetic sculptures | Mechanical parts create motion | Attractive visual effect | Mechanisms can be complex |
+| Mist and fog modules | A piezo disc turns water into mist | Low voltage and compact | Must not run dry; water quality matters |
+| Automated decorative systems | Controllers operate lights and motors | Interactive experience | Requires electrical power |
+
+### 2. Sensor Selection
+
+| Sensor | Function | Advantages | Limitations |
+|---|---|---|---|
+| Ultrasonic sensor (HC-SR04) | Measures distance using sound waves | Low cost, simple interfacing, not affected by colour or light | Readings vary with surface and angle; narrow beam |
+| IR distance sensor | Detects nearby objects using infrared light | Compact and easy to interface | Affected by surface colour and ambient light |
+| Laser distance sensor | Measures distance using a laser beam | High accuracy | Higher cost; eye-safety care is needed |
+| Radar sensor | Detects objects using radio waves | Works through some materials | Higher cost and more complex setup |
+
+**Selected solution:** The ultrasonic sensor (HC-SR04) is selected because it measures actual distance, so the trigger distance can be set in code. Its echo pin outputs 5 V, so a voltage divider is needed before the ESP32 input.
+
+### 3. Microcontroller Selection
+
+| Controller | Advantages | Limitations |
+|---|---|---|
+| ESP32 | Multiple GPIO pins and PWM support | Requires attention to 3.3 V logic levels |
+| Arduino Uno | Beginner-friendly and easy to program | Limited processing resources |
+| Arduino Nano | Compact and suitable for small prototypes | Limited resources compared with the ESP32 |
+
+**Selected solution:** The ESP32 is selected because it has enough GPIO and PWM pins for the sensor, servo, LEDs and fog module switch. Its inputs are 3.3 V, so signals from 5 V parts must be level-matched.
+
+### 4. Motor Selection
+
+| Motor Type | Function | Advantages | Limitations |
+|---|---|---|---|
+| Servo motor | Controls angular position | Simple position control, no separate driver needed | Standard servos have limited travel (about 180 degrees) and give no position feedback to the controller |
+| Geared DC motor | Produces rotational motion with increased torque | Suitable for mechanical transmission | Accurate positioning needs limit switches or feedback |
+| Stepper motor | Moves in controlled steps | Good positioning capability | Requires a driver and more current |
+| Linear actuator | Produces straight-line motion | Direct push or pull | Bulky and costly |
+
+**Selected solution:** A servo motor is selected because open and closed positions are set as two angles in code. It is compact and light, and it runs on 5 V. The servo torque must be higher than the load of the petals and linkage, with a safety margin.
+
+### 5. Mechanical Mechanism Selection
+
+| Mechanism | Function | Advantages | Limitations |
+|---|---|---|---|
+| Planar linkage | Transfers motion between connected arms | Simple, printable and adjustable | Has dead points where force transfer is poor |
+| Cam mechanism | Converts rotation into prescribed movement | Can coordinate petal movement | Needs careful cam design and wears at the follower |
+| Gear mechanism | Adjusts speed and torque | Compact transmission | Adds friction, weight and alignment needs |
+| Rack and pinion | Converts rotation into straight-line motion | Direct and positive motion | Bulky for this use |
+
+**Selected solution:** A planar linkage is selected to convert the servo rotation into the opening and closing of the petals. The petal angle can be changed by changing the link lengths.
+
+### 6. Petal Opening and Closing Mechanism
+
+The petal mechanism converts servo rotation into the opening and closing movement of the petals.
+
+- The servo supplies rotational motion.
+- The planar linkage transfers the motion to the petals.
+- Pivot joints with bushings allow the arms to rotate smoothly.
+- The mechanism should minimise friction, jamming, and uneven movement.
+
+| Design Requirement | Proposed Solution |
+|---|---|
+| Simultaneous petal movement | Common linkage driven by one servo |
+| Smooth opening and closing | Suitable link lengths and pivot design; gradual servo movement in code |
+| Controlled movement | Microcontroller-based servo control |
+| Reduced mechanical load | Lightweight petals and low-friction joints |
+| Easy maintenance | Accessible fasteners and modular components |
+
+### 7. Response Based on Proximity
+
+The system responds according to the measured distance of a person.
+
+| Detected Condition | System Response |
+|---|---|
+| No person detected nearby | Remain in the closed standby position |
+| Person detected within the trigger distance | Begin opening the petals |
+| Petals fully open | Switch on the fog unit and LEDs |
+| Person remains nearby | Maintain the open position |
+| Person moves away | Switch off the fog, then close the petals after a suitable delay |
+| Noisy or invalid sensor reading | Ignore it and keep the current state |
+
+The trigger distance is set in code (for example 20 cm). The controller should use filtering and hysteresis (separate open and close distances) to prevent repeated opening and closing due to fluctuating sensor readings. "Fully open" is taken from the open servo angle and a short settling delay, because a standard servo gives no position feedback.
+
+### 8. LED Indication
+
+LEDs communicate the operating status of the flower.
+
+| Condition | Possible LED Indication |
+|---|---|
+| Standby | Dim or steady light |
+| Person detected | LED turns on |
+| Petals opening | Active visual indication |
+| Flower fully open | Steady indication at the flower centre |
+| Fault | Distinct warning indication |
+
+LEDs must be connected with suitable current-limiting resistors or an appropriate driver, and brightness should be limited to keep the current draw low.
+
+### 9. Fog Unit
+
+The fog unit consists of a storing unit (water) and a releasing unit (fog), and it adds a visual effect at the flower centre.
+
+| Design Aspect | Pertinent Information |
+|---|---|
+| Storing unit | A sealed bottle holds the water and keeps it away from the electronics |
+| Releasing unit | A mini humidifier module with a piezo disc produces the fog |
+| Control | Switched on and off by the ESP32 through a suitable switching circuit |
+| Power | 5 V (USB), matching the power supply |
+| Timing | Starts only after the petals are fully open |
+| Integration | Fog outlet at the flower centre; water kept away from moving parts and sensitive electronics |
+| Safety | The module must never run dry; clean or distilled water is recommended |
+
+The fog feature should not interfere with sensor readings, electronics, or mechanical movement.
+
+### 10. Safety Mechanism
+
+The safety measures prevent damage or injury during operation.
+
+| Potential Hazard | Proposed Preventive Measure |
+|---|---|
+| Pinching of fingers by petals or linkage | Keep gaps small or guarded; limit the servo travel and speed |
+| Servo overload or stall | Keep the petal load within the servo torque; use mechanical stops and software angle limits |
+| Overheating | Avoid prolonged overloading and long continuous running |
+| Electrical short circuit | Use suitable wiring, insulation, a common ground, and low voltage only |
+| Water leak onto electronics | Sealed bottle; keep the electronics in a separate compartment |
+| Module running dry | Check the water level before use |
+| False trigger from reflections | Distance filtering and a delay before acting |
+| Loose mechanical parts | Secure fasteners and inspect joints |
+| Unexpected restart | After a power loss, start from the closed position |
+
+The ultrasonic sensor detects a person approaching, but it is not an obstruction sensor for the petals. Protection against jamming therefore depends on the torque margin, mechanical stops and software limits.
+
+### 11. Material Selection
+
+| Material | Possible Application | Advantages | Limitations |
+|---|---|---|---|
+| 3D-printed plastic | Base, brackets and linkage arms | Custom shapes, light weight | Requires printer access; layers are weaker between layers |
+| Acrylic sheet | Panels and decorative parts | Smooth finish | Can crack under impact; needs cutting |
+| MDF | Base | Easy to cut | Heavy and absorbs moisture |
+| Metal | Structural parts | Strong and rigid | Heavy and costly |
+| Lightweight sheet or foam board | Petals or mock-up | Low weight and low cost | Less durable |
+
+**Selected approach:** A 3D-printed base and linkage parts are selected, with lightweight petals. The final petal material is to be confirmed by the team. Printed joints need clearance (about 0.2 to 0.4 mm), and bushings reduce wear at the pivots.
+
+### 12. Power Supply and Electrical Requirements
+
+| Component | Design Consideration |
+|---|---|
+| Microcontroller (ESP32) | Use its specified supply voltage; inputs are 3.3 V logic |
+| Ultrasonic sensor | Supply at 5 V; use a voltage divider on the echo pin |
+| Servo motor | Power from the 5 V supply, never from a GPIO pin; stall and start-up current spikes need a capacitor near the servo |
+| LEDs | Use suitable current limiting |
+| Mini humidifier module | Follow the module's voltage and current specifications (5 V USB) |
+| Power source | A USB power bank (5 V) is selected; 5 to 12 V supplies are possible with a buck converter |
+
+All parts must share a common ground. Voltage compatibility must be verified before connecting components. Some power banks switch off at very low current, and the supply must handle the combined peak current of the servo, fog module, LEDs and ESP32.
+
+### 13. Cost and Resource Constraints
+
+| Item | Cost Consideration |
+|---|---|
+| Microcontroller | Select an affordable, available board |
+| Ultrasonic sensor | Low-cost distance sensor |
+| Servo motor | Match torque requirements without oversizing |
+| Mechanical components | Printed linkage, bushings and fasteners; minimise unnecessary parts |
+| Petals and frame | Use lightweight, locally available materials and printing |
+| LEDs and wiring | Use standard components |
+| Fog unit | Sealed bottle and mini humidifier module |
+| Power source | Power bank and, if needed, a buck converter |
+| Fasteners and assembly | Account for mounting and fabrication costs |
+
+The total prototype cost should remain within the approved project budget. Verify prices with local suppliers before final selection.
+
+### 14. Design Constraints
+
+| Constraint | Design Consideration |
+|---|---|
+| Low cost | Prefer affordable and reusable components |
+| Compact size | Minimise unnecessary space and bulky mechanisms |
+| Lightweight construction | Reduce load on the servo and supports |
+| Low-voltage operation | Use components rated for 5 V (5 to 12 V input at most) |
+| Limited project time | Choose simple, testable mechanisms |
+| Available resources | Use locally available materials and tools |
+| Easy maintenance | Keep components accessible; allow easy water refilling |
+| Safe movement | Limit speed, force, and travel |
+| Indoor tabletop use | Keep the base stable; avoid strong airflow and direct sunlight |
+
+### 15. Testing and Validation
+
+Testing is required to verify the performance, reliability, and safety of the Smart Adaptive Kinetic Flower.
+
+| Test | Purpose | Expected Result |
+|---|---|---|
+| Ultrasonic Sensor Test | Measure the distance of a person from the flower | Detects a person within the configured sensing range |
+| Trigger and Response Test | Verify the response at different distances | Petals open and close according to the programmed distance thresholds |
+| Petal Opening and Closing Test | Check the mechanical linkage | Petals open and close smoothly without jamming |
+| Servo Control Test | Verify servo angle and speed | Servo moves to the programmed open and closed angles |
+| LED Indication Test | Check system status indication | LEDs indicate the programmed operating conditions |
+| Fog Unit Test | Verify fog generation and control | Fog starts only after the petals are fully open |
+| Leak Test | Check the sealed bottle and the electronics compartment | No water reaches the electronics when tilted or shaken |
+| Power Test | Measure voltage and current under load | The supply stays stable and the ESP32 does not reset |
+| Safety Test | Check pinch points, stops and limits | No trapping, and movement stays within the set limits |
+| Repeated Operation Test | Check reliability over multiple cycles | The system operates consistently without excessive heating or mechanical failure |
+
+Testing should begin with individual components and then proceed to the integrated prototype. The ultrasonic sensor's detection range and the safety measures should be verified under actual operating conditions.
+
+
+## Conclusion
+
+The gathered information provides a basis for selecting the sensor, motor, control electronics, mechanical transmission, structural materials, and safety measures for the Smart Adaptive Kinetic Flower. For Concept 2, an ultrasonic sensor detects the person, an ESP32 controls the sequence, a servo motor with a planar linkage opens the petals, and a sealed bottle with a mini humidifier module provides the fog. The structure is a 3D-printed base, and the system runs on a low-voltage 5 V supply. The final design should balance functionality, reliability, safety, cost, compactness, and ease of maintenance.
