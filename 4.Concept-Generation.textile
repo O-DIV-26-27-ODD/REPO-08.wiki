@@ -1,0 +1,43 @@
+
+
+TEAM NUMBER: 08
+
+ *Activity 1 : Functions from user and designer perspective*
+
+| Serial No. | Functions from User Perspective | Functions from Designer Perspective |
+| 1 | Smart adaptive kinetic Flower | Detects the person's presence and distance |
+| 2 |  | Motor provides the mechanical motion |
+| 3 |  | Transmit the motion to the petals |
+| 4 |  | Store and supply water |
+| 5 |  | Generate fog |
+| 6 |  | Allow smooth joint movement |
+| 7 |  | Support components |
+
+
+
+*Activity 2: Morphological Chart*
+
+| Serial No. | Sub-functions | Means 1 | Means 2 | Means 3 | Means 4 |
+| 1 | Sensing | HC-SR04 | IR Sensor | Laser Distance Sensor | LD2410 |
+| 2 | Drive Petal Movement | Geared DC Motor | Servo Motor | Stepper Motor | Linear Actuator |
+| 3 | Convert Motor Motion into Petal Motion | Planar Linkage | Cam Mechanism | Gear Mechanism | Rack & Pinion |
+| 4 | Materials Used | Acrylic Sheet | MDF Base | 3D-Printed Base | Metal Base |
+| 5 | Water Storage | Reservoir Cup | Small Plastic Tank | Water Tank with Wick | Sealed Bottle |
+| 6 | Fog Generation | Ultrasonic Mist Maker | Mini Humidifier Module | Piezo Atomizer Disc | Heating Vaporizer |
+| 7 | Power Supply | Power Bank | Adapter |  |  |
+
+
+
+
+
+
+ *Activity 3: Concept Design*
+
+| Sl. No. | Subfunctions | Concept 1 | Concept 2 | Concept 3 | Concept 4 | Concept 5 |
+| 1 | Detect person | IR distance Sensor | Ultra sonic sensor | Laser distance sensor | Radar sensor | IR distance Sensor |
+| 2 | Drive petal movement | DC motor | Servo motor | Stepper motor | Linear actuator | DC motor (2) |
+| 3 | Convert motor motion to flower motion | Planar linkage | Planar linkage | Gear mechanism |  | Gear & Linkage |
+| 4 | Support component | Acrylic Base | 3D-Printed Base | MDF base | Metal base | 3D-Printed Base |
+| 5 | Power Supply | Adapter | Adapter | Adapter | Adapter | Adapter |
+| 6 | Store water | Small plastic tank | Sealed bottle | Reservoir cup | Water tank with wick | Small Tank |
+| 7 | Fog generation | Ultra sonic mist maker | Mini humidifier module | Piezo atomizer disc | Heating vaporizer | UltraSonic Mist Maker |
