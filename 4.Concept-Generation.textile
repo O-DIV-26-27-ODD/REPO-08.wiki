@@ -36,7 +36,7 @@ TEAM NUMBER: 08
 | Sl. No. | Subfunctions | Concept 1 | Concept 2 | Concept 3 | Concept 4 | Concept 5 |
 | 1 | Detect person | IR distance Sensor | Ultra sonic sensor | Laser distance sensor | Radar sensor | IR distance Sensor |
 | 2 | Drive petal movement | DC motor | Servo motor | Stepper motor | Linear actuator | DC motor (2) |
-| 3 | Convert motor motion to flower motion | Planar linkage | Planar linkage | Gear mechanism |  | Gear & Linkage |
+| 3 | Convert motor motion to flower motion | Planar linkage | Rack and Pinion Mechanism | Gear mechanism |  | Gear & Linkage |
 | 4 | Support component | Acrylic Base | 3D-Printed Base | MDF base | Metal base | 3D-Printed Base |
 | 5 | Power Supply | Adapter | Adapter | Adapter | Adapter | Adapter |
 | 6 | Store water | Small plastic tank | Sealed bottle | Reservoir cup | Water tank with wick | Small Tank |
