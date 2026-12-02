@@ -3,7 +3,7 @@
 | Sl. No. | Part Name / Drawing | Person Responsible | Name of the Material | Specification | Qty | Fabrication Process |
 |:---:|---|---|---|---|:---:|---|
 | 1 | Ultrasonic Sensor | — | HC-SR04 | Operating voltage: 5V–12V | 1 | Soldering and Wiring |
-| 2 | Servo Motor | — | SG90 Servo Motor | 5V, 180 Degree Rotation | 1 | Mounting and Fitting |
+| 2 | Servo Motor | — | MG996R Servo Motor | 12V, 180 Degree Rotation | 1 | Mounting and Fitting |
 | 3 | Flower Petals | — | PLA Plastic | Lightweight, Movable Petals | 6 | 3D Printing |
 | 4 | Base Structure | — | PLA Plastic | Compact Base to Support the Mechanism | 1 | 3D Printing |
 | 5 | LED | — | LED (Light Emitting Diode) | 3V–5V, Suitable Current-Limiting Resistor | 1 | Soldering |
